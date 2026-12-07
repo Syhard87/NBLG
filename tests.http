@@ -1,0 +1,31 @@
+### Inscription d'un Admin (à faire une fois)
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "admin@nblg.com",
+  "password": "superpassword123"
+}
+
+### Connexion pour récupérer le Token
+# @name login
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@nblg.com",
+  "password": "superpassword123"
+}
+
+### Utiliser le Token pour créer un produit
+# Remplace <TOKEN> par celui reçu au-dessus
+POST http://localhost:3000/api/products
+Authorization: Bearer <TOKEN>
+Content-Type: application/json
+
+{
+  "name": "Produit Privé",
+  "description": "Seul un admin peut me voir.",
+  "price": 99.99,
+  "stock": 1
+}

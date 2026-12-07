@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  role      Role     @default(USER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("users")
+}
+
+model Product {
+  id         String   @id @default(uuid())
+  farmName   String
+  farmBadge  String?
+  category   String
+  strains    String[] 
+  prices     Json     // Pour stocker le tableau d'objets poids/prix
+  stock      Int      @default(0)
+  imageUrl   String?
+  createdAt  DateTime @default(now())
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+model Order {
+  id          String   @id @default(uuid())
+  totalAmount Decimal  @db.Decimal(10, 2)
+  items       Json     
+  status      String   @default("REDIRECTED") 
+  createdAt   DateTime @default(now())
+
+  @@map("orders")
+}

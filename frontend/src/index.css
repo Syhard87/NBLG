@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+/* Cache la scrollbar tout en gardant le scroll fonctionnel */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+}
