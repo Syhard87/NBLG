@@ -12,17 +12,20 @@ const app: Application = express();
 
 // --- 1. Middlewares de Sécurité & Base ---
 
-// ✅ CONFIG CORS MISE À JOUR : On autorise localhost ET ton IP réseau
-const allowedOrigins = [
-    'http://localhost:5173',
-    'http://192.168.1.81:5173' // Ton IP réseau pour le test mobile
-];
+// ✅ CONFIG CORS : on autorise localhost et n'importe quelle IP du réseau local
+// (192.168.x.x / 10.x.x.x), pour que le test mobile marche même si l'IP du PC change.
+// Autres origines (ex. le domaine en production) : CORS_ORIGINS dans le .env, séparées par des virgules.
+const localNetworkOrigin = /^http:\/\/(localhost|127\.0\.0\.1|192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3})(:\d+)?$/;
+const extraOrigins = (process.env.CORS_ORIGINS || '')
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean);
 
 app.use(cors({
     origin: (origin, callback) => {
         // Autorise les requêtes sans origine (comme Postman ou outils mobiles)
         if (!origin) return callback(null, true);
-        if (allowedOrigins.indexOf(origin) !== -1) {
+        if (localNetworkOrigin.test(origin) || extraOrigins.includes(origin)) {
             callback(null, true);
         } else {
             callback(new Error('Bloqué par CORS : Origine non autorisée'));

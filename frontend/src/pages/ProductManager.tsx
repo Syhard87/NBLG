@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import api from '../api';
+import { imageUrl } from '../config';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
     Trash2,
@@ -163,7 +164,7 @@ function ProductCard({ product, onEdit, onDelete }: { product: Product, onEdit: 
             {/* Zone Image */}
             <div className="relative h-56 overflow-hidden bg-black flex items-center justify-center border-b border-white/5">
                 <img
-                    src={product.imageUrl ? `http://192.168.1.81:3000${product.imageUrl}` : '/nblg-logo.png'}
+                    src={product.imageUrl ? imageUrl(product.imageUrl) : '/nblg-logo.png'}
                     className="w-full h-full object-cover opacity-50 group-hover:opacity-80 group-hover:scale-110 transition-all duration-1000 ease-out"
                     alt={product.farmName}
                     onError={(e) => { e.currentTarget.src = '/nblg-logo.png'; }}

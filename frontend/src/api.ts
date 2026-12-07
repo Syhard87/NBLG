@@ -1,7 +1,8 @@
 import axios from 'axios';
+import { API_URL } from './config';
 
 const api = axios.create({
-    baseURL: 'http://192.168.1.81:3000/api', // L'adresse de ton Backend Node.js
+    baseURL: `${API_URL}/api`, // L'adresse du backend (voir src/config.ts)
 });
 
 // L'intercepteur qui fait toute la magie 👇

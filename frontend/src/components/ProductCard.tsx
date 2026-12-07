@@ -1,6 +1,7 @@
 // 💎 Fichier : src/components/ProductCard.tsx
 import { useState, memo } from 'react';
 import { ShoppingBag } from 'lucide-react';
+import { imageUrl } from '../config';
 
 export interface Product {
     id: string;
@@ -23,7 +24,7 @@ const ProductCard = memo(({ product, onAdd }: ProductCardProps) => {
     const [selectedPrice, setSelectedPrice] = useState(product.prices[0] || { weight: '', price: 0 });
 
     const imageSrc = product.imageUrl
-        ? `http://192.168.1.81:3000${product.imageUrl}` // Adapte l'IP si besoin ou utilise une variable d'env
+        ? imageUrl(product.imageUrl)
         : '/nblg-logo.png';
 
     return (
